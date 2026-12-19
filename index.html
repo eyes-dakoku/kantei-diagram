@@ -80,7 +80,7 @@ document.getElementById('tabDiagram').style.background=t=='diagram'?'#0f766e':'#
 document.getElementById('tabDiagram').style.color=t=='diagram'?'#fff':'#0f766e';}</script><div id="sharePage">
 <h1>EYES 試験分析 共有版</h1>
 <p>自分の名前を選んで、位置と次に取り組むことを確認してください。</p>
-<select id="sel" onchange="renderShare()"></select><div id="person"></div>
+<select id="sel" onchange="renderShare()"></select><div id="personShare"></div>
 <div class="card"><h2>チーム共通の確認順</h2><ol>
 <li>ペイント／修正痕を見たら修復歴「有り」を仮置きする</li>
 <li>隣接ピラー・ステップ・ルーフへ波及確認する</li>
@@ -364,7 +364,7 @@ return `<tr><td>${v}</td><td>${p.vehicles[i]}点</td><td class="${miss?'warn':'g
 const ch=Object.keys(p.cats).map(c=>{const d=p.cats[c]-CAVG[c];const cls=d>=0?'good':(d>=-10?'amber':'warn');
 return `<tr><td>${c}</td><td>${p.cats[c]}%</td><td>${CAVG[c]}%</td><td class="${cls}">${d>0?'+':''}${d}pt</td></tr>`;}).join('');
 const weak=Object.entries(p.cats).filter(([c])=>c!='骨格＋準骨').sort((a,b)=>a[1]-b[1])[0];
-document.getElementById('person').innerHTML=`
+document.getElementById('personShare').innerHTML=`
 <div class="card"><h2>自分の位置</h2>
 <div style="display:flex;gap:8px;text-align:center">
 <div style="flex:1"><div class="big">${p.total}</div><div>総合点</div></div>
