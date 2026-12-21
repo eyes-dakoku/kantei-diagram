@@ -272,14 +272,14 @@ Object.keys(DATA).forEach(n=>{
   if(n===person) o.selected=true;
   sel.appendChild(o);
 });
-sel.addEventListener("change", e=>{person=e.target.value; if(aiPerson!==person){document.getElementById("aiCard").style.display="none";} render();});
+sel.addEventListener("change", e=>{person=e.target.value; if(aiPerson!==person){document.getElementById("aiCard").style.display="none";} renderDiagram();});
 const vb = document.getElementById("vehicles");
 VEHICLES.forEach(car=>{
   const b=document.createElement("button"); b.textContent=car;
-  b.addEventListener("click", ()=>{vehicle=car; render();});
+  b.addEventListener("click", ()=>{vehicle=car; renderDiagram();});
   vb.appendChild(b);
 });
-["showExtraExt","showExtraInterior","showExtraBone"].forEach(id=>document.getElementById(id).addEventListener("change", render));
+["showExtraExt","showExtraInterior","showExtraBone"].forEach(id=>document.getElementById(id).addEventListener("change", renderDiagram));
 let aiPerson = "";
 function pct(a,b){ return b ? Math.round(a/b*100) : 0; }
 function analyze(){
