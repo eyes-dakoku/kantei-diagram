@@ -246,7 +246,9 @@ function renderDiagram(v, showExtra){
       if(strip){ cy = y+h/2; cx = x+w-24; }
       else if(h&lt;36){ cy = y+h/2; }
       else if(vertical){ cy = y+h/2 + (total&gt;1 ? (i-(total-1)/2)*24 : 0); }
-      s += chipSVG(cx, Math.max(y+12, Math.min(cy, y+h-12)), it.symbol, it.status, false);
+      const cyy = Math.max(y+12, Math.min(cy, y+h-12));
+      if(vertical &amp;&amp; w&lt;34){ s += `&lt;g transform=&quot;rotate(-90 ${cx} ${cyy})&quot;&gt;${chipSVG(cx, cyy, it.symbol, it.status, false)}&lt;/g&gt;`; }
+      else s += chipSVG(cx, cyy, it.symbol, it.status, false);
     });
     // 対象外は小さく下部／側部に
     extras.slice(0,4).forEach((it,i)=&gt;{
