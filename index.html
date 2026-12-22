@@ -39,7 +39,7 @@ const cats=Object.keys(p.cats).filter(c=&gt;c!=&#x27;機関&#x27;);
 const ch=cats.map(c=&gt;{const d=p.cats[c]-CAVG[c];const cls=d&gt;=0?&#x27;good&#x27;:(d&gt;=-10?&#x27;amber&#x27;:&#x27;warn&#x27;);
 return `&lt;tr&gt;&lt;td&gt;${c}&lt;/td&gt;&lt;td&gt;${p.cats[c]}%&lt;/td&gt;&lt;td&gt;${CAVG[c]}%&lt;/td&gt;&lt;td class=&quot;${cls}&quot;&gt;${d&gt;0?&#x27;+&#x27;:&#x27;&#x27;}${d}pt&lt;/td&gt;&lt;/tr&gt;`;}).join(&#x27;&#x27;);
 const weak=Object.entries(p.cats).filter(([c])=&gt;c!=&#x27;骨格＋準骨&#x27;&amp;&amp;c!=&#x27;機関&#x27;).sort((a,b)=&gt;a[1]-b[1])[0];
-const key=&#x27;initiative_&#x27;+p.name;const saved=localStorage.getItem(key)||&#x27;&#x27;;
+const key=&#x27;initiative_&#x27;+p.name;const saved=localStorage.getItem(key)||&#x27;&#x27;;const sentAt=localStorage.getItem(key+&#x27;_sent&#x27;)||&#x27;&#x27;;
 document.getElementById(&#x27;person&#x27;).innerHTML=`
 &lt;div class=&quot;card&quot;&gt;&lt;h2&gt;目標設定&lt;/h2&gt;
 &lt;p&gt;今回の目的は3つです。①自己分析 ②目標 ③チームへの関わり方。数字と自分の言葉を見て、次に取り組むことを決めてください。&lt;/p&gt;
@@ -63,9 +63,21 @@ document.getElementById(&#x27;person&#x27;).innerHTML=`
 &lt;div class=&quot;quote&quot; id=&quot;q50box&quot; style=&quot;display:none&quot;&gt;${p.q50||&#x27;（記録なし）&#x27;}&lt;/div&gt;
 &lt;p&gt;この言葉と上の数字を合わせて、次に取り組むことを1つ決めてください。&lt;/p&gt;
 &lt;textarea id=&quot;initiative&quot; placeholder=&quot;例：毎台、確認順序を固定して同じ順番で見る&quot;&gt;${saved}&lt;/textarea&gt;
-&lt;button onclick=&quot;copyInitiative()&quot;&gt;取り組みをコピーして田中へ送る&lt;/button&gt;&lt;/div&gt;`;
+&lt;button onclick=&quot;sendInitiative()&quot;&gt;取り組みを送信&lt;/button&gt;
+&lt;button onclick=&quot;copyInitiative()&quot;&gt;コピーして田中へ送る&lt;/button&gt;
+&lt;span id=&quot;sentMark&quot;&gt;&lt;/span&gt;&lt;/div&gt;`;
 const ta=document.getElementById(&#x27;initiative&#x27;);
-ta.addEventListener(&#x27;input&#x27;,()=&gt;{try{localStorage.setItem(key,ta.value);}catch(e){}});}
+ta.addEventListener(&#x27;input&#x27;,()=&gt;{try{localStorage.setItem(key,ta.value);}catch(e){}});
+if(sentAt){document.getElementById(&#x27;sentMark&#x27;).innerHTML=&#x27; 送信済み（&#x27;+sentAt+&#x27;） &lt;button onclick=&quot;editInitiative()&quot;&gt;編集&lt;/button&gt;&#x27;;ta.readOnly=true;}}
+function editInitiative(){const ta=document.getElementById(&#x27;initiative&#x27;);ta.readOnly=false;ta.focus();}
+function sendInitiative(){const p=DATA[sel.value];const t=document.getElementById(&#x27;initiative&#x27;).value;
+if(!t.trim()){alert(&#x27;取り組みを書いてください&#x27;);return;}
+const payload=JSON.stringify({name:p.name,text:t});
+fetch(window.GAS_URL,{method:&#x27;POST&#x27;,mode:&#x27;no-cors&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;text/plain&#x27;},body:payload})
+.then(()=&gt;{const now=new Date().toLocaleString(&#x27;ja-JP&#x27;);try{localStorage.setItem(&#x27;initiative_&#x27;+p.name+&#x27;_sent&#x27;,now);}catch(e){}
+document.getElementById(&#x27;sentMark&#x27;).innerHTML=&#x27; 送信済み（&#x27;+now+&#x27;） &lt;button onclick=&quot;editInitiative()&quot;&gt;編集&lt;/button&gt;&#x27;;
+document.getElementById(&#x27;initiative&#x27;).readOnly=true;alert(&#x27;送信しました&#x27;);})
+.catch(()=&gt;alert(&#x27;送信に失敗しました。コピーして田中へ送ってください。&#x27;));}
 function copyInitiative(){const p=DATA[sel.value];const t=document.getElementById(&#x27;initiative&#x27;).value;
 const text=p.name+&#x27; の取り組み\n&#x27;+t;
 if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=&gt;alert(&#x27;コピーしました。田中へ送ってください。&#x27;));}
