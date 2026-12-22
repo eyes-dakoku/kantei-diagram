@@ -15,7 +15,7 @@ td:first-child,th:first-child{text-align:left}
 p,li{font-size:13.5px;line-height:1.75}ul{margin:4px 0;padding-left:20px}
 .bar{position:relative;height:22px;background:#e8edf2;border-radius:6px;margin:6px 0 14px}
 .mark{position:absolute;top:-3px;width:3px;height:28px;background:#c0392b}
-.dot{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;background:#9db8d2}
+.dot{width:14px;height:14px;background:#9db8d2;border:2px solid #fff;box-shadow:0 0 0 1px #7a97b5;position:absolute;top:5px;width:12px;height:12px;border-radius:50%;background:#9db8d2}
 .me{background:#0f766e;width:16px;height:16px;top:3px;border:2px solid #fff;box-shadow:0 0 0 2px #0f766e;z-index:2}
 .lab{font-size:11px;color:#555;display:flex;justify-content:space-between}
 .quote{background:#f7f9fb;border-left:4px solid #0f766e;padding:10px 12px;font-size:13px;line-height:1.7;white-space:pre-wrap}
@@ -50,14 +50,12 @@ document.getElementById(&#x27;person&#x27;).innerHTML=`
 &lt;div class=&quot;bar&quot;&gt;${dots}&lt;div class=&quot;mark&quot; style=&quot;left:${pos(650)}%&quot;&gt;&lt;/div&gt;&lt;div class=&quot;mark&quot; style=&quot;left:${pos(750)}%;background:#1f3864&quot;&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;lab&quot;&gt;&lt;span&gt;400点&lt;/span&gt;&lt;span&gt;赤線=3級合格ライン650点&lt;/span&gt;&lt;span&gt;紺線=2級750点&lt;/span&gt;&lt;span&gt;900点&lt;/span&gt;&lt;/div&gt;
 &lt;p&gt;3級合格ラインは&lt;b&gt;650点&lt;/b&gt;、骨格＋準骨は&lt;b&gt;65%以上&lt;/b&gt;が基準です。協会平均712.4点との差 ${(p.total-712.4).toFixed(1)}点。緑の点が自分、薄い点がEYESの仲間です。&lt;/p&gt;
-&lt;p&gt;${p.goal?`次期目標：総合点 &lt;b&gt;${p.goal}点以上&lt;/b&gt;／骨格＋準骨格 &lt;b&gt;65%以上&lt;/b&gt;／修復歴見落とし &lt;b&gt;0台&lt;/b&gt;`:&#x27;参考（新人・評価／目標設定の対象外）。まずは確認順序の型を作ること。&#x27;}&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
 &lt;div class=&quot;card&quot;&gt;&lt;h2&gt;車両別得点（協会平均との差）&lt;/h2&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;車両&lt;/th&gt;&lt;th&gt;得点&lt;/th&gt;&lt;th&gt;修復歴&lt;/th&gt;&lt;th&gt;差&lt;/th&gt;&lt;/tr&gt;${vh}&lt;/table&gt;&lt;/div&gt;
 &lt;div class=&quot;card&quot;&gt;&lt;h2&gt;部位別摘出率（協会平均との比較）&lt;/h2&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;部位&lt;/th&gt;&lt;th&gt;自分&lt;/th&gt;&lt;th&gt;協会平均&lt;/th&gt;&lt;th&gt;差&lt;/th&gt;&lt;/tr&gt;${ch}&lt;/table&gt;
 &lt;p&gt;一番の弱点は&lt;b&gt;${weak[0]} ${weak[1]}%&lt;/b&gt;。ここを上げるのが最短です。&lt;/p&gt;&lt;/div&gt;
 &lt;div class=&quot;card&quot;&gt;&lt;h2&gt;田中MGからの要望&lt;/h2&gt;${p.request?`&lt;p&gt;&lt;b&gt;面談で話した具体案：&lt;/b&gt;${p.request}&lt;/p&gt;`:&#x27;&#x27;}
-&lt;ul&gt;&lt;li&gt;確認順序を固定し、毎台同じ順番で見る&lt;/li&gt;
-&lt;li&gt;迷ったら一人で抱えず、判定相談に出す&lt;/li&gt;
-&lt;li&gt;目標は前回の自分との比較で見る&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
 &lt;div class=&quot;card&quot;&gt;&lt;h2&gt;自分の言葉から（自由記述）&lt;/h2&gt;
 &lt;p&gt;課題として書いたこと &lt;button onclick=&quot;toggle(&#x27;q49box&#x27;,this)&quot;&gt;開く&lt;/button&gt; &lt;button onclick=&quot;copyText(&#x27;q49box&#x27;)&quot;&gt;テキストコピー&lt;/button&gt;&lt;/p&gt;
 &lt;div class=&quot;quote&quot; id=&quot;q49box&quot; style=&quot;display:none&quot;&gt;${p.q49||&#x27;（記録なし）&#x27;}&lt;/div&gt;
