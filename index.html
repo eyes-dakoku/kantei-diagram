@@ -429,8 +429,8 @@ render();
 function toggleHint(btn){const el=document.getElementById(&#x27;hintBox&#x27;);const open=el.style.display!==&#x27;none&#x27;;el.style.display=open?&#x27;none&#x27;:&#x27;block&#x27;;btn.textContent=open?&#x27;開く&#x27;:&#x27;閉じる&#x27;;}
 function copyHint(){navigator.clipboard.writeText(document.getElementById(&#x27;hintBox&#x27;).innerText).then(()=&gt;alert(&#x27;コピーしました&#x27;));}
 &lt;/script&gt;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;実車で見てきて欲しい項目&lt;/h2&gt;
-&lt;p&gt;1月6日、田中が試験会場で実車を確認します。模範とのズレを見て「ここを実車で見てきてほしい」という項目があれば、書いて送ってください。集計して当日確認します。&lt;br&gt;&lt;b&gt;※任意です。無ければ送らなくて大丈夫です。&lt;/b&gt;&lt;/p&gt;
-&lt;textarea id=&quot;checkRequest&quot; placeholder=&quot;例：XV左センターピラーの修正痕がどこまで見えるか&quot;&gt;&lt;/textarea&gt;
+&lt;p&gt;模範とのズレを見て、実車で確認してきてほしい項目があれば書いて送ってください。集計して確認します。&lt;br&gt;&lt;b&gt;※任意です。無ければ送らなくて大丈夫です。&lt;/b&gt;&lt;/p&gt;
+&lt;textarea id=&quot;checkRequest&quot; placeholder=&quot;（例）XV左センターピラー修正痕&quot;&gt;&lt;/textarea&gt;
 &lt;button class=&quot;sendbtn&quot; onclick=&quot;sendCheckRequest()&quot;&gt;見てきて欲しい項目を送信&lt;/button&gt;
 &lt;div id=&quot;sentMarkCheck&quot;&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;script&gt;
