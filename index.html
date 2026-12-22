@@ -33,6 +33,7 @@ textarea.goal{min-height:52px}
 .sendbtn:active{background:#c2410c}
 .editbtn{display:inline-block;min-height:48px;padding:12px 22px;margin:6px 0 4px 8px;font-size:16px;font-weight:800;border-radius:10px;border:2px solid #1f3864;background:#fff;color:#1f3864;cursor:pointer}
 .sentmsg{display:inline-block;font-size:15px;font-weight:800;color:#0f766e;margin-top:8px}
+.deadline{display:block;background:#fff1e6;border:2px solid #ea580c;color:#c2410c;font-size:17px;font-weight:800;text-align:center;border-radius:10px;padding:10px;margin:14px 0 4px}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
 &lt;h1&gt;EYES 試験分析 共有版&lt;/h1&gt;
 &lt;select id=&quot;sel&quot; onchange=&quot;render()&quot;&gt;&lt;/select&gt;&lt;div id=&quot;person&quot;&gt;&lt;/div&gt;
@@ -77,6 +78,7 @@ document.getElementById(&#x27;person&#x27;).innerHTML=`
 &lt;p&gt;チームへの関わりとして書いたこと &lt;br&gt;&lt;button class=&quot;bigbtn&quot; onclick=&quot;toggle(&#x27;q50box&#x27;,this)&quot;&gt;開く&lt;/button&gt;&lt;button class=&quot;bigbtn copy&quot; onclick=&quot;copyText(&#x27;q50box&#x27;)&quot;&gt;テキストコピー&lt;/button&gt;&lt;/p&gt;
 &lt;div class=&quot;quote&quot; id=&quot;q50box&quot; style=&quot;display:none&quot;&gt;${p.q50||&#x27;（記録なし）&#x27;}&lt;/div&gt;
 &lt;p&gt;上の数字と自分の言葉を見て、次の試験までの&lt;b&gt;目標&lt;/b&gt;と、そこへ向かう&lt;b&gt;取り組み&lt;/b&gt;を決めてください。目標は数字で、取り組みは具体的な行動で書くと、次回そのまま比べられます。&lt;/p&gt;
+&lt;div class=&quot;deadline&quot;&gt;締め切り：1月6日（水）12時まで&lt;/div&gt;
 &lt;label class=&quot;fieldlabel&quot; for=&quot;goalInput&quot;&gt;次回試験の目標（数字で）&lt;/label&gt;
 &lt;textarea class=&quot;goal&quot; id=&quot;goalInput&quot; placeholder=&quot;例：総合700点／骨格＋準骨65％／3級取得&quot;&gt;${esc(savedGoal)}&lt;/textarea&gt;
 &lt;label class=&quot;fieldlabel&quot; for=&quot;initiative&quot;&gt;目標までの取り組み&lt;/label&gt;
@@ -123,6 +125,7 @@ select{font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid #bbb;wi
 .toggles{display:flex;gap:10px;align-items:center;margin:6px 0 0;font-size:13.5px;flex-wrap:wrap}
 .toggles button{padding:5px 10px;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer;font-size:13.5px}
 .card{background:var(--card);border-radius:12px;padding:10px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.deadline{display:block;background:#fff1e6;border:2px solid #ea580c;color:#c2410c;font-size:17px;font-weight:800;text-align:center;border-radius:10px;padding:10px;margin:10px 0}
 .summary{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
 .chip{padding:4px 9px;border-radius:999px;font-weight:700}
 .chip.match{background:#e2efda;color:var(--green)}
@@ -430,6 +433,7 @@ function toggleHint(btn){const el=document.getElementById(&#x27;hintBox&#x27;);c
 function copyHint(){navigator.clipboard.writeText(document.getElementById(&#x27;hintBox&#x27;).innerText).then(()=&gt;alert(&#x27;コピーしました&#x27;));}
 &lt;/script&gt;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;実車で見てきて欲しい項目&lt;/h2&gt;
 &lt;p&gt;模範とのズレを見て、実車で確認してきてほしい項目があれば書いて送ってください。集計して確認します。&lt;br&gt;&lt;b&gt;※任意です。無ければ送らなくて大丈夫です。&lt;/b&gt;&lt;/p&gt;
+&lt;div class=&quot;deadline&quot;&gt;締め切り：1月6日（水）12時まで&lt;/div&gt;
 &lt;textarea id=&quot;checkRequest&quot; placeholder=&quot;（例）XV左センターピラー修正痕&quot;&gt;&lt;/textarea&gt;
 &lt;button class=&quot;sendbtn&quot; onclick=&quot;sendCheckRequest()&quot;&gt;見てきて欲しい項目を送信&lt;/button&gt;
 &lt;div id=&quot;sentMarkCheck&quot;&gt;&lt;/div&gt;&lt;/div&gt;
