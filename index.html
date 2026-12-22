@@ -76,13 +76,13 @@ ${p.request?`&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;マネージャーか�
 &lt;div class=&quot;quote&quot; id=&quot;q49box&quot; style=&quot;display:none&quot;&gt;${p.q49||&#x27;（記録なし）&#x27;}&lt;/div&gt;
 &lt;p&gt;チームへの関わりとして書いたこと &lt;br&gt;&lt;button class=&quot;bigbtn&quot; onclick=&quot;toggle(&#x27;q50box&#x27;,this)&quot;&gt;開く&lt;/button&gt;&lt;button class=&quot;bigbtn copy&quot; onclick=&quot;copyText(&#x27;q50box&#x27;)&quot;&gt;テキストコピー&lt;/button&gt;&lt;/p&gt;
 &lt;div class=&quot;quote&quot; id=&quot;q50box&quot; style=&quot;display:none&quot;&gt;${p.q50||&#x27;（記録なし）&#x27;}&lt;/div&gt;
-&lt;p&gt;上の数字と自分の言葉を見て、次の試験までの&lt;b&gt;目標&lt;/b&gt;と、そこへ向かう&lt;b&gt;取り組み&lt;/b&gt;を決めてください。目標は数字で、取り組みは具体的な行動で書くと、次回そのまま比べられます。&lt;/p&gt;
+&lt;p&gt;自分の数字と模範とのズレを見て、弱い所はどこか（&lt;b&gt;自己分析&lt;/b&gt;）と、次の試験までの&lt;b&gt;目標&lt;/b&gt;、そこへ向かう&lt;b&gt;取り組み&lt;/b&gt;を決めてください。目標は数字で、取り組みは具体的な行動で書くと、次回そのまま比べられます。&lt;/p&gt;
 &lt;div class=&quot;deadline&quot;&gt;締め切り：1月6日（水）12時まで&lt;/div&gt;
 &lt;label class=&quot;fieldlabel&quot; for=&quot;goalInput&quot;&gt;次回試験の目標（数字で）&lt;/label&gt;
 &lt;textarea class=&quot;goal&quot; id=&quot;goalInput&quot; placeholder=&quot;例：総合700点／骨格＋準骨65％／3級取得&quot;&gt;${esc(savedGoal)}&lt;/textarea&gt;
-&lt;label class=&quot;fieldlabel&quot; for=&quot;initiative&quot;&gt;目標までの取り組み&lt;/label&gt;
-&lt;textarea id=&quot;initiative&quot; placeholder=&quot;例：毎台、確認順序を固定して同じ順番で見る。月1回、模擬で骨格を確認する&quot;&gt;${esc(savedAction)}&lt;/textarea&gt;
-&lt;button class=&quot;sendbtn&quot; onclick=&quot;sendInitiative()&quot;&gt;目標と取り組みを送信&lt;/button&gt;
+&lt;label class=&quot;fieldlabel&quot; for=&quot;initiative&quot;&gt;自己分析と取り組み&lt;/label&gt;
+&lt;textarea id=&quot;initiative&quot; placeholder=&quot;例：骨格の摘出が弱い。毎台、確認順序を固定して同じ順番で見る。月1回、模擬で骨格を確認する&quot;&gt;${esc(savedAction)}&lt;/textarea&gt;
+&lt;button class=&quot;sendbtn&quot; onclick=&quot;sendInitiative()&quot;&gt;目標と自己分析・取り組みを送信&lt;/button&gt;
 &lt;div id=&quot;sentMark&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;
 const ta=document.getElementById(&#x27;initiative&#x27;);const gt=document.getElementById(&#x27;goalInput&#x27;);
 ta.addEventListener(&#x27;input&#x27;,()=&gt;{try{localStorage.setItem(key+&#x27;_action&#x27;,ta.value);}catch(e){}});
@@ -92,7 +92,7 @@ function editInitiative(){const ta=document.getElementById(&#x27;initiative&#x27
 document.getElementById(&#x27;sentMark&#x27;).innerHTML=&#x27;&lt;span class=&quot;sentmsg&quot;&gt;編集中です。直したら、もう一度送信してください。&lt;/span&gt;&#x27;;gt.focus();}
 function sendInitiative(){const p=DATA[sel.value];const goal=document.getElementById(&#x27;goalInput&#x27;).value.trim();const action=document.getElementById(&#x27;initiative&#x27;).value.trim();
 if(!goal){alert(&#x27;次回試験の目標を書いてください&#x27;);document.getElementById(&#x27;goalInput&#x27;).focus();return;}
-if(!action){alert(&#x27;目標までの取り組みを書いてください&#x27;);document.getElementById(&#x27;initiative&#x27;).focus();return;}
+if(!action){alert(&#x27;自己分析と取り組みを書いてください&#x27;);document.getElementById(&#x27;initiative&#x27;).focus();return;}
 const text=&#x27;【目標】&#x27;+goal+&#x27;\n【取り組み】&#x27;+action;
 const payload=JSON.stringify({name:p.name,text:text});
 fetch(&#x27;https://script.google.com/macros/s/AKfycbxlJ2_PdRxwieydHvfLqq_7zZStm1VByb_VMVbbQPMi2wBtWRApbvpPx2QKPWBlFEFN/exec&#x27;,{method:&#x27;POST&#x27;,mode:&#x27;no-cors&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;text/plain&#x27;},body:payload})
