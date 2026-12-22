@@ -12,6 +12,12 @@ h2{font-size:15px;color:#fff;background:#0f766e;border-radius:8px;padding:7px 10
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 5px;border-bottom:1px solid #eee;text-align:center}
 td:first-child,th:first-child{text-align:left}
 .good{background:#e2efda}.warn{background:#fce4e4}.amber{background:#fff2cc}
+td.self,th.self{background:#e6f4f1;color:#0b3d39;font-weight:800}
+td.self{font-size:20px;line-height:1.2}
+th.self{font-size:15px;box-shadow:inset 0 -3px 0 #0f766e}
+td.avg{font-size:12.5px;color:#9aa3ab;font-weight:400}
+th.avg{font-size:12px;color:#9aa3ab;font-weight:600}
+td.diff{font-size:15px;font-weight:700}
 p,li{font-size:13.5px;line-height:1.75}ul{margin:4px 0;padding-left:20px}
 .bar{position:relative;height:22px;background:#e8edf2;border-radius:6px;margin:6px 0 14px}
 .mark{position:absolute;top:-3px;width:3px;height:28px;background:#c0392b}
@@ -35,10 +41,10 @@ function copyText(id){const t=document.getElementById(id).innerText;navigator.cl
 function render(){const p=DATA[sel.value],me=DATA.indexOf(p);
 const dots=DATA.map((x,i)=&gt;`&lt;div class=&quot;dot ${i==me?&#x27;me&#x27;:&#x27;&#x27;}&quot; style=&quot;left:calc(${pos(x.total)}% - 6px)&quot; title=&quot;${x.name}&quot;&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
 const vh=VEH.map((v,i)=&gt;{const miss=p.repair[i].includes(&#x27;見落とし&#x27;);const dev=(p.vehicles[i]-VAVG[i]).toFixed(1);
-return `&lt;tr&gt;&lt;td&gt;${v}&lt;/td&gt;&lt;td&gt;${p.vehicles[i]}点&lt;/td&gt;&lt;td class=&quot;${miss?&#x27;warn&#x27;:&#x27;good&#x27;}&quot;&gt;${miss?&#x27;見落とし&#x27;:&#x27;一致&#x27;}&lt;/td&gt;&lt;td&gt;${dev&gt;0?&#x27;+&#x27;:&#x27;&#x27;}${dev}点&lt;/td&gt;&lt;/tr&gt;`;}).join(&#x27;&#x27;);
+return `&lt;tr&gt;&lt;td&gt;${v}&lt;/td&gt;&lt;td class=&quot;self&quot;&gt;${p.vehicles[i]}点&lt;/td&gt;&lt;td class=&quot;${miss?&#x27;warn&#x27;:&#x27;good&#x27;}&quot;&gt;${miss?&#x27;見落とし&#x27;:&#x27;一致&#x27;}&lt;/td&gt;&lt;td class=&quot;diff&quot;&gt;${dev&gt;0?&#x27;+&#x27;:&#x27;&#x27;}${dev}点&lt;/td&gt;&lt;/tr&gt;`;}).join(&#x27;&#x27;);
 const cats=Object.keys(p.cats).filter(c=&gt;c!=&#x27;機関&#x27;);
 const ch=cats.map(c=&gt;{const d=p.cats[c]-CAVG[c];const cls=d&gt;=0?&#x27;good&#x27;:(d&gt;=-10?&#x27;amber&#x27;:&#x27;warn&#x27;);
-return `&lt;tr&gt;&lt;td&gt;${c}&lt;/td&gt;&lt;td&gt;${p.cats[c]}%&lt;/td&gt;&lt;td&gt;${CAVG[c]}%&lt;/td&gt;&lt;td class=&quot;${cls}&quot;&gt;${d&gt;0?&#x27;+&#x27;:&#x27;&#x27;}${d}pt&lt;/td&gt;&lt;/tr&gt;`;}).join(&#x27;&#x27;);
+return `&lt;tr&gt;&lt;td&gt;${c}&lt;/td&gt;&lt;td class=&quot;self&quot;&gt;${p.cats[c]}%&lt;/td&gt;&lt;td class=&quot;avg&quot;&gt;${CAVG[c]}%&lt;/td&gt;&lt;td class=&quot;diff ${cls}&quot;&gt;${d&gt;0?&#x27;+&#x27;:&#x27;&#x27;}${d}pt&lt;/td&gt;&lt;/tr&gt;`;}).join(&#x27;&#x27;);
 const weak=Object.entries(p.cats).filter(([c])=&gt;c!=&#x27;骨格＋準骨&#x27;&amp;&amp;c!=&#x27;機関&#x27;).sort((a,b)=&gt;a[1]-b[1])[0];
 const key=&#x27;initiative_&#x27;+p.name;const saved=localStorage.getItem(key)||&#x27;&#x27;;const sentAt=localStorage.getItem(key+&#x27;_sent&#x27;)||&#x27;&#x27;;
 document.getElementById(&#x27;person&#x27;).innerHTML=`
@@ -52,8 +58,8 @@ document.getElementById(&#x27;person&#x27;).innerHTML=`
 &lt;div class=&quot;lab&quot;&gt;&lt;span&gt;400点&lt;/span&gt;&lt;span&gt;赤線=3級合格ライン650点&lt;/span&gt;&lt;span&gt;紺線=2級750点&lt;/span&gt;&lt;span&gt;900点&lt;/span&gt;&lt;/div&gt;
 &lt;p&gt;3級合格ラインは&lt;b&gt;650点&lt;/b&gt;、骨格＋準骨は&lt;b&gt;65%以上&lt;/b&gt;が基準です。協会平均712.4点との差 ${(p.total-712.4).toFixed(1)}点。緑の点が自分、薄い点がEYESの仲間です。&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;車両別得点（協会平均との差）&lt;/h2&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;車両&lt;/th&gt;&lt;th&gt;得点&lt;/th&gt;&lt;th&gt;修復歴&lt;/th&gt;&lt;th&gt;差&lt;/th&gt;&lt;/tr&gt;${vh}&lt;/table&gt;&lt;/div&gt;
-&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;部位別摘出率（協会平均との比較）&lt;/h2&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;部位&lt;/th&gt;&lt;th&gt;自分&lt;/th&gt;&lt;th&gt;協会平均&lt;/th&gt;&lt;th&gt;差&lt;/th&gt;&lt;/tr&gt;${ch}&lt;/table&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;車両別得点（協会平均との差）&lt;/h2&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;車両&lt;/th&gt;&lt;th class=&quot;self&quot;&gt;得点（自分）&lt;/th&gt;&lt;th&gt;修復歴&lt;/th&gt;&lt;th&gt;差&lt;/th&gt;&lt;/tr&gt;${vh}&lt;/table&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;部位別摘出率（協会平均との比較）&lt;/h2&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;部位&lt;/th&gt;&lt;th class=&quot;self&quot;&gt;自分&lt;/th&gt;&lt;th class=&quot;avg&quot;&gt;協会平均&lt;/th&gt;&lt;th&gt;差&lt;/th&gt;&lt;/tr&gt;${ch}&lt;/table&gt;
 &lt;p&gt;一番の弱点は&lt;b&gt;${weak[0]} ${weak[1]}%&lt;/b&gt;。ここを上げるのが最短です。&lt;/p&gt;&lt;/div&gt;
 &lt;div class=&quot;card&quot;&gt;&lt;h2&gt;田中MGからの要望&lt;/h2&gt;${p.request?`&lt;p&gt;&lt;b&gt;面談で話した具体案：&lt;/b&gt;${p.request}&lt;/p&gt;`:&#x27;&#x27;}
 &lt;/div&gt;
