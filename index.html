@@ -73,7 +73,7 @@ function editInitiative(){const ta=document.getElementById(&#x27;initiative&#x27
 function sendInitiative(){const p=DATA[sel.value];const t=document.getElementById(&#x27;initiative&#x27;).value;
 if(!t.trim()){alert(&#x27;取り組みを書いてください&#x27;);return;}
 const payload=JSON.stringify({name:p.name,text:t});
-fetch(window.GAS_URL,{method:&#x27;POST&#x27;,mode:&#x27;no-cors&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;text/plain&#x27;},body:payload})
+fetch(&#x27;https://script.google.com/macros/s/AKfycbxlJ2_PdRxwieydHvfLqq_7zZStm1VByb_VMVbbQPMi2wBtWRApbvpPx2QKPWBlFEFN/exec&#x27;,{method:&#x27;POST&#x27;,mode:&#x27;no-cors&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;text/plain&#x27;},body:payload})
 .then(()=&gt;{const now=new Date().toLocaleString(&#x27;ja-JP&#x27;);try{localStorage.setItem(&#x27;initiative_&#x27;+p.name+&#x27;_sent&#x27;,now);}catch(e){}
 document.getElementById(&#x27;sentMark&#x27;).innerHTML=&#x27; 送信済み（&#x27;+now+&#x27;） &lt;button onclick=&quot;editInitiative()&quot;&gt;編集&lt;/button&gt;&#x27;;
 document.getElementById(&#x27;initiative&#x27;).readOnly=true;alert(&#x27;送信しました&#x27;);})
@@ -416,7 +416,7 @@ function sendCheckRequest(){
   const text=document.getElementById(&#x27;checkRequest&#x27;).value;
   if(!text.trim()){alert(&#x27;項目を書いてください&#x27;);return;}
   const payload=JSON.stringify({name:name,text:&#x27;【実車確認】&#x27;+text});
-  fetch(window.GAS_URL,{method:&#x27;POST&#x27;,mode:&#x27;no-cors&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;text/plain&#x27;},body:payload})
+  fetch(&#x27;https://script.google.com/macros/s/AKfycbxlJ2_PdRxwieydHvfLqq_7zZStm1VByb_VMVbbQPMi2wBtWRApbvpPx2QKPWBlFEFN/exec&#x27;,{method:&#x27;POST&#x27;,mode:&#x27;no-cors&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;text/plain&#x27;},body:payload})
     .then(()=&gt;alert(&#x27;送信しました&#x27;)).catch(()=&gt;alert(&#x27;送信に失敗しました。コピーして田中へ送ってください。&#x27;));
 }
 &lt;/script&gt;
