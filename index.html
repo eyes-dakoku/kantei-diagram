@@ -72,6 +72,7 @@ document.getElementById(&#x27;person&#x27;).innerHTML=`
 &lt;p&gt;一番の弱点は&lt;b&gt;${weak[0]} ${weak[1]}%&lt;/b&gt;。ここを上げるのが最短です。&lt;/p&gt;&lt;/div&gt;
 ${p.request?`&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;マネージャーから一言&lt;/h2&gt;&lt;p&gt;&lt;b&gt;面談で話した具体案：&lt;/b&gt;${p.request}&lt;/p&gt;&lt;/div&gt;`:&#x27;&#x27;}
 &lt;div class=&quot;card&quot;&gt;&lt;h2&gt;自由記述より抜粋&lt;/h2&gt;
+&lt;p&gt;自由記述は、前回の試験で書いてもらった内容の抜粋です。&lt;br&gt;直近の目標に変更がなければ、「テキストコピー」を押して、下の「自己分析と取り組み」の欄に貼り付けるだけで大丈夫です。&lt;br&gt;変更や追加があれば、その文を直して送信してください。&lt;/p&gt;
 &lt;p&gt;課題として書いたこと &lt;br&gt;&lt;button class=&quot;bigbtn&quot; onclick=&quot;toggle(&#x27;q49box&#x27;,this)&quot;&gt;開く&lt;/button&gt;&lt;button class=&quot;bigbtn copy&quot; onclick=&quot;copyText(&#x27;q49box&#x27;)&quot;&gt;テキストコピー&lt;/button&gt;&lt;/p&gt;
 &lt;div class=&quot;quote&quot; id=&quot;q49box&quot; style=&quot;display:none&quot;&gt;${p.q49||&#x27;（記録なし）&#x27;}&lt;/div&gt;
 &lt;p&gt;チームへの関わりとして書いたこと &lt;br&gt;&lt;button class=&quot;bigbtn&quot; onclick=&quot;toggle(&#x27;q50box&#x27;,this)&quot;&gt;開く&lt;/button&gt;&lt;button class=&quot;bigbtn copy&quot; onclick=&quot;copyText(&#x27;q50box&#x27;)&quot;&gt;テキストコピー&lt;/button&gt;&lt;/p&gt;
